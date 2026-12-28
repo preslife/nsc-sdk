@@ -1,0 +1,13 @@
+# This repository carries only public-facing documentation and a usage example.
+# New paths require an explicit review. Build releases outside the checkout.
+*
+!/.gitignore
+!/README.md
+!/LICENSE.md
+!/NOTICE.md
+!/docs/
+!/docs/getting-started.md
+!/docs/benchmarks.md
+!/examples/
+!/examples/check-pack.mjs
+!/docs/terrain.png
