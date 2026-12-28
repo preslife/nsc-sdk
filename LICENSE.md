@@ -2,11 +2,11 @@
 
 Version 1.0 · Applies to the NSC16 Asset SDK developer preview
 
-Copyright © 2026 KXNGDOM Games. All rights reserved in the proprietary materials.
+Copyright © 2026 Ishola Pedro. All rights reserved in the proprietary materials.
 
 ## 1. Who and what this covers
 
-This agreement is between the rights holder offering the Preview under the KXNGDOM Games name (“Licensor”) and the individual or organisation accepting it (“you”). The “Preview” means the NSC16 developer preview software, including the encoder, decoder, WebAssembly modules, JavaScript, declarations, tools, examples and documentation distributed with these terms. Section 6 covers third-party materials and platform rights.
+This agreement is between Ishola Pedro, who offers the Preview under the KXNGDOM Games name (“Licensor”) and the individual or organisation accepting it (“you”). The “Preview” means the NSC16 developer preview software, including the encoder, decoder, WebAssembly modules, JavaScript, declarations, tools, examples and documentation distributed with these terms. Section 6 covers third-party materials and platform rights.
 
 Read these terms before installing or using the Preview. By installing or using it, you agree to these terms. If you act for an organisation, you confirm that you have authority to bind it. If you disagree or lack that authority, do not install or use the Preview.
 
