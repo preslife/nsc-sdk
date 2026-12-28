@@ -1,0 +1,23 @@
+name: Report a demo problem
+description: Describe a problem with the interactive terrain or local file test.
+title: "[Demo] "
+labels: ["demo", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** Please leave out filenames, file contents, paths, logs and personal data. [Report security issues privately](https://github.com/preslife/nsc-sdk/security/advisories/new).
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: "Safari on iPhone"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you try and what went wrong?
+      description: Tell us which control you used, the result you saw and what you expected.
+    validations:
+      required: true

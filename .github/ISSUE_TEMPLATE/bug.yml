@@ -1,0 +1,30 @@
+name: Report a problem
+description: Tell us about a failed test, unexpected result or setup problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** Keep private assets, filenames, local paths, raw logs, keys and personal information out of this form. [Report security issues privately](https://github.com/preslife/nsc-sdk/security/advisories/new).
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: "Preview 1, browser demo, Firefox on Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you try?
+      description: Describe the steps with a generic file type and approximate size or the demo terrain.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What went wrong?
+      description: Include the expected behaviour and the actual result. If verification failed, keep your originals.
+    validations:
+      required: true

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1116">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self'; form-action 'none'">
+  <title>Try NSC16 — Lossless game asset streaming</title>
+  <meta name="description" content="Stream a section of a 3D landscape or compress and restore your own game asset. Test NSC16 in your browser without uploading files or installing software.">
+  <meta property="og:title" content="Try NSC16 — Lossless game asset streaming">
+  <meta property="og:description" content="Read one strip of a mountain or test a file locally. No uploads or installation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://preslife.github.io/nsc-sdk/">
+  <meta property="og:image" content="https://preslife.github.io/nsc-sdk/preview.png">
+  <meta property="og:image:alt" content="A verified synthetic mountain heightmap in the NSC16 terrain demo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body data-pin="__PIN__">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="m2 19 7-14 4 8 3-5 6 11ZM6.3 10.5l2.7 2 2.7-2"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zm0 0v6h5m-10 5h6m-6 4h4"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4zM8 9h8M8 13h5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20m-16-4-4 4 4 4m12-8 4 4-4 4"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a href="#terrain" class="brand"><img src="mark.svg" width="35" height="35" alt="">NSC16 <span>Asset SDK</span></a>
+    <nav aria-label="Resources">
+      <a class="bench" href="https://github.com/preslife/nsc-sdk/blob/main/docs/benchmarks.md">Benchmarks</a>
+      <button class="feedback" data-feedback><svg aria-hidden="true"><use href="#chat"/></svg>Feedback</button>
+      <a class="button primary" href="https://github.com/preslife/nsc-sdk/releases/tag/v0.1.0-preview.1">Get SDK<svg aria-hidden="true"><use href="#down"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>This demo needs JavaScript and WebAssembly. <a href="https://github.com/preslife/nsc-sdk">Read the documentation</a>.</noscript>
+    <div class="intro">
+      <div>
+        <h1 id="title">Stream a landscape</h1>
+        <p id="intro">Read one strip or restore the entire heightmap. Every read is verified.</p>
+      </div>
+      <nav class="switch modes" aria-label="Choose a demo">
+        <a href="#terrain" id="terrainLink" aria-current="page"><svg aria-hidden="true"><use href="#mountain"/></svg>Terrain demo</a>
+        <a href="#file" id="fileLink"><svg aria-hidden="true"><use href="#doc"/></svg>Test your file</a>
+      </nav>
+    </div>
+    <section id="terrainPanel" aria-label="Terrain demo">
+      <div class="panel">
+        <div class="stage">
+          <div class="scene-head">
+            <span class="asset">Ridge.u16 <span>512 × 512</span></span>
+            <span class="tag" id="terrainCheck" hidden><svg aria-hidden="true"><use href="#shield"/></svg>SHA-256 verified</span>
+          </div>
+          <canvas id="landscape" aria-label="Synthetic mountain heightmap. Drag horizontally or use the left and right arrow keys to rotate. Home resets the view." tabindex="0"></canvas>
+          <div class="scene-foot">
+            <span class="hint"><svg aria-hidden="true"><use href="#move"/></svg>Drag to rotate</span>
+            <button id="resetView" class="icon" aria-label="Reset view" title="Reset view"><svg aria-hidden="true"><use href="#undo"/></svg></button>
+          </div>
+          <div class="overlay" id="overlay">
+            <span class="spinner" id="spinner"></span>
+            <span id="terrainMessage">Opening the terrain pack…</span>
+            <button id="retry" class="button" hidden>Try again</button>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="switch count" role="group" aria-label="Amount to restore">
+            <button data-count="1" aria-pressed="false">One strip</button>
+            <button data-count="4" aria-pressed="false">Four strips</button>
+            <button data-count="16" aria-pressed="true">Full terrain</button>
+          </div>
+          <div class="section-map">
+            <div class="map-heading"><label for="position">Pick a section</label><span id="range"></span></div>
+            <div id="blocks">
+              <div id="segments" aria-hidden="true"></div>
+              <input id="position" aria-label="Select a section of the terrain" type="range" min="1" max="16" step="1" value="8">
+            </div>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div><dt>Sections read</dt><dd id="sectionCount">—</dd></div>
+          <div><dt>Full pack</dt><dd id="packSize">—</dd></div>
+          <div><dt>Read from pack</dt><dd class="accent" id="readSize">—</dd></div>
+          <div><dt>Restored</dt><dd id="restored">—</dd></div>
+        </dl>
+      </div>
+      <p class="sr" id="terrainStatus" role="status"></p>
+      <div class="under">
+        <p id="explain">Select a section to see how much of the pack the reader needs.</p>
+        <button class="text-link" id="terrainShare" data-feedback disabled>Share results <svg aria-hidden="true"><use href="#out"/></svg></button>
+      </div>
+      <details>
+        <summary>How this test works</summary>
+        <p>This synthetic 512 KiB heightmap has 16 strips of 32 rows each. Pick a section to read it directly. A new reader opens for every selection. SHA-256 checks cover the pinned index, each stored and decoded section, and the complete file for full reads.</p>
+        <p>“Read from pack” counts index bytes and the compressed sections read for this selection. HTTP overhead, browser caching and the SDK itself are outside that number. “Restored” counts decoded bytes. This illustrates partial reads, not game load times.</p>
+      </details>
+    </section>
+    <section id="filePanel" aria-label="Local file test" hidden>
+      <div id="dropZone" class="panel local">
+        <div id="choose">
+          <div class="file-art"><svg aria-hidden="true"><use href="#doc"/></svg></div>
+          <h2>Drop a file here</h2>
+          <p>Try one model, texture, sound or other file up to 64 MiB.</p>
+          <div class="actions">
+            <button class="button primary" id="pick">Choose a file</button>
+            <button class="button" id="sample">Use sample terrain</button>
+          </div>
+          <input type="file" id="asset" hidden>
+          <p class="small">Use a file you have permission to test. By running a test you agree to the <a href="https://github.com/preslife/nsc-sdk/blob/main/LICENSE.md">evaluation licence</a>.</p>
+        </div>
+        <div id="running" hidden>
+          <span class="spinner"></span>
+          <h2 id="phase">Opening the codec…</h2>
+          <progress aria-label="File test progress" id="progress" value="0" max="100"></progress>
+          <button class="button" id="cancel">Cancel test</button>
+        </div>
+        <div id="failed" hidden>
+          <h2>Test stopped</h2>
+          <p id="fileError" role="alert"></p>
+          <div class="actions"><button class="button primary" id="restart">Try again</button><a class="button" href="https://github.com/preslife/nsc-sdk/issues/new?template=demo.yml">Report a problem</a></div>
+        </div>
+        <div id="result" hidden>
+          <div class="result-main">
+            <div class="result-intro">
+              <span class="tag"><svg aria-hidden="true"><use href="#shield"/></svg>Verified byte for byte</span>
+              <h2 id="saving"></h2>
+              <p id="verdict"></p>
+            </div>
+            <div class="bars">
+              <p>Original <strong id="before"></strong></p><meter id="originalBar" max="1" value="0" aria-label="Original file size"></meter>
+              <p>NSC16 <strong id="after"></strong></p><meter id="packedBar" max="1" value="0" aria-label="NSC16 frame size"></meter>
+            </div>
+          </div>
+          <dl class="metrics">
+            <div><dt>Frames</dt><dd id="frames"></dd></div>
+            <div><dt>Encode</dt><dd id="encodeMs"></dd></div>
+            <div><dt>Decode</dt><dd id="decodeMs"></dd></div>
+            <div><dt>Restored</dt><dd class="accent" id="returned"></dd></div>
+          </dl>
+          <div class="actions">
+            <button class="button" id="again">Test another file</button>
+            <button class="button primary" id="fileShare" data-feedback>Share results <svg aria-hidden="true"><use href="#out"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="sr" id="fileStatus" role="status"></p>
+      <p class="privacy"><svg aria-hidden="true"><use href="#shield"/></svg>Your file stays on this device. The test runs locally in your browser.</p>
+      <details>
+        <summary>What do the results include?</summary>
+        <p>We use the preview’s standalone codec to compress and restore independent frames up to 4 MiB. The stored size includes the frame headers and checksums. Each frame is checked with SHA-256 and compared byte for byte with its input. Already compressed assets may grow.</p>
+        <p>This is a single run. Encode and decode times include built-in verification work after a warm-up, excluding file reads and the final byte comparison. Results vary with your device. The command-line packer also supports indexing, deduplication and specialist transforms. Use the <a href="https://github.com/preslife/nsc-sdk/blob/main/docs/getting-started.md">SDK</a> for a full folder comparison.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>NSC16 · Developer Preview 1</span>
+    <nav aria-label="More information">
+      <a href="https://github.com/preslife/nsc-sdk">GitHub</a>
+      <a href="https://github.com/preslife/nsc-sdk/blob/main/docs/benchmarks.md">Benchmarks</a>
+      <a href="https://github.com/preslife/nsc-sdk/blob/main/LICENSE.md">Licence</a>
+      <a href="https://github.com/preslife/nsc-sdk/blob/main/NOTICE.md">Notices</a>
+    </nav>
+  </footer>
+  <dialog id="feedback" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle">Give feedback</h2>
+      <button id="close" class="icon" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div id="shareBlock" hidden>
+      <p>Review your numbers before sharing. No filename, file contents or hashes are included.</p>
+      <label class="sr" for="summary">Test summary</label>
+      <textarea id="summary" readonly rows="8" spellcheck="false"></textarea>
+      <div class="actions">
+        <button class="button" id="copyResult"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button>
+        <a class="button primary" id="report" target="_blank" rel="noreferrer" href="https://github.com/preslife/nsc-sdk/issues/new?template=benchmark.yml">Open GitHub draft <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <span class="small" id="copyStatus" role="status"></span>
+      <p class="small">Opening a draft sends the summary to GitHub. Sign in, add your test environment and submit there to make it public. You can also copy the summary for a reply elsewhere.</p>
+    </div>
+    <div class="other-links">
+      <a href="https://github.com/preslife/nsc-sdk/issues/new?template=feedback.yml">Suggest an improvement ↗</a>
+      <a href="https://github.com/preslife/nsc-sdk/issues/new?template=demo.yml">Report a demo problem ↗</a>
+      <a href="https://github.com/preslife/nsc-sdk/discussions">Ask a question ↗</a>
+    </div>
+    <p class="small">GitHub issues and discussions are public. Keep private assets, paths and personal details out of reports. <a href="https://github.com/preslife/nsc-sdk/security/advisories/new">Security reports are private.</a></p>
+  </dialog>
+</body>
+</html>

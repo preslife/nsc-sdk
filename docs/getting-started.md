@@ -1,5 +1,11 @@
 # Getting started with NSC16
 
+## Try the preview in your browser
+
+[Read part of a heightmap](https://preslife.github.io/nsc-sdk/) or [test one file locally](https://preslife.github.io/nsc-sdk/#file) with WebAssembly and Web Crypto. No installation or account is needed. The file test runs in a worker using the standalone codec. It accepts one non-empty file up to 64 MiB, split into independent frames of at most 4 MiB. It includes frame overhead and checks the restored bytes against the original. Use the Node packer below to measure a complete project with its index and optional transforms.
+
+Choose **Share results** to review and copy the numbers. Opening a GitHub draft sends only the displayed summary and a generic title to GitHub. It will ask you to sign in before you can submit a public issue. [Report demo problems](https://github.com/preslife/nsc-sdk/issues/new?template=demo.yml) without attaching private assets.
+
 ## Install from a release
 
 Use Node.js 22.17 or later. Read the [evaluation licence](../LICENSE.md). If you agree, download `nsc16-sdk-0.1.0-preview.1.tgz` from the [release page](https://github.com/preslife/nsc-sdk/releases). Compare its SHA-256 digest with the release notes and `SHA256SUMS` before using it. On macOS use `shasum -a 256 FILE`, on Linux use `sha256sum FILE`, and in PowerShell use `Get-FileHash FILE -Algorithm SHA256`.

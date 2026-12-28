@@ -1,0 +1,37 @@
+name: Share a benchmark
+description: Tell us what happened with the browser demo or your own asset pipeline.
+title: "[Results] "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report will be public.** Share numbers and general file types only. Remove asset names, paths, private URLs, hashes, proprietary code and personal information. No attachments are needed.
+        For security issues, [report privately](https://github.com/preslife/nsc-sdk/security/advisories/new).
+  - type: textarea
+    id: results
+    attributes:
+      label: Test results
+      description: Paste the demo summary or give the SDK version, settings, original and stored bytes, and whether verification passed. Include comparison settings for other codecs.
+      placeholder: "Preview 1 · Small · 4250000 input bytes · 3200000 pack bytes including index · verified"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Test environment
+      description: OS and browser or Node version. Add hardware for timing comparisons.
+      placeholder: "Windows 11, Chrome, laptop"
+    validations:
+      required: true
+  - type: input
+    id: workload
+    attributes:
+      label: Type of data
+      description: A general description is enough.
+      placeholder: "GLB models, terrain demo, sound effects or textures"
+  - type: textarea
+    id: experience
+    attributes:
+      label: How did this fit your project?
+      description: What surprised you, worked well or stopped you going further?

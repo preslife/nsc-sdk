@@ -1,13 +1,31 @@
-# This repository carries only public-facing documentation and a usage example.
-# New paths require an explicit review. Build releases outside the checkout.
+# Public docs, feedback forms and preview site only. Keep build output outside Git.
 *
 !/.gitignore
 !/README.md
 !/LICENSE.md
 !/NOTICE.md
+!/SECURITY.md
 !/docs/
 !/docs/getting-started.md
 !/docs/benchmarks.md
 !/examples/
 !/examples/check-pack.mjs
 !/docs/terrain.png
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/config.yml
+!/.github/ISSUE_TEMPLATE/benchmark.yml
+!/.github/ISSUE_TEMPLATE/bug.yml
+!/.github/ISSUE_TEMPLATE/demo.yml
+!/.github/ISSUE_TEMPLATE/feedback.yml
+!/.github/workflows/
+!/.github/workflows/demo.yml
+!/web/
+!/web/index.html
+!/web/demo.css
+!/web/app.mjs
+!/web/landscape.mjs
+!/web/file-worker.mjs
+!/web/mark.svg
+!/web/build.mjs
+!/web/preview.png
